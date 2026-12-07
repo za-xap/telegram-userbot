@@ -4,4 +4,5 @@ telega.session
 telega.s~journal
 telega.session-journal
 *autorun.sh
-/__pycache__
+/__pycache__/
+/.idea/
