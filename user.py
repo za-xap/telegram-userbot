@@ -190,7 +190,8 @@ async def check_deletion(orig_msg_id: int):
             msg_dt = msg.date.replace(tzinfo=timezone.utc)
             if not (orig_date <= msg_dt <= orig_date + timedelta(seconds=3)):
                 continue
-            if is_text and msg.text and msg.text.strip() == (fwd_msg.text if hasattr(fwd_msg, "text") else fwd_msg.message or "").strip():
+            if is_text and msg.text and msg.text.strip() == (
+                    fwd_msg.text if hasattr(fwd_msg, "text") else fwd_msg.message or "").strip():
                 found = True
                 break
             if not is_text and same_media(fwd_msg, msg):
